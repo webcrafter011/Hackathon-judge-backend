@@ -1,0 +1,279 @@
+{
+    "info": {
+        "name": "Criteria & Evaluation Routes",
+        "description": "API routes for managing hackathon criteria and judge evaluations",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000/api"
+        },
+        {
+            "key": "token",
+            "value": ""
+        },
+        {
+            "key": "hackathonId",
+            "value": ""
+        },
+        {
+            "key": "submissionId",
+            "value": ""
+        },
+        {
+            "key": "evaluationId",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "Criteria",
+            "item": [
+                {
+                    "name": "Create/Update Criteria",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"items\": [\n        {\n            \"key\": \"innovation\",\n            \"label\": \"Innovation & Creativity\",\n            \"maxScore\": 10,\n            \"weight\": 2,\n            \"description\": \"How creative and innovative is the solution?\"\n        },\n        {\n            \"key\": \"technical\",\n            \"label\": \"Technical Implementation\",\n            \"maxScore\": 10,\n            \"weight\": 2,\n            \"description\": \"Quality of code, architecture, and technical execution\"\n        },\n        {\n            \"key\": \"design\",\n            \"label\": \"UI/UX Design\",\n            \"maxScore\": 10,\n            \"weight\": 1.5,\n            \"description\": \"Visual design and user experience\"\n        },\n        {\n            \"key\": \"impact\",\n            \"label\": \"Business Impact\",\n            \"maxScore\": 10,\n            \"weight\": 1.5,\n            \"description\": \"Potential real-world impact and viability\"\n        },\n        {\n            \"key\": \"presentation\",\n            \"label\": \"Presentation\",\n            \"maxScore\": 10,\n            \"weight\": 1,\n            \"description\": \"Quality of demo and pitch\"\n        }\n    ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/criteria",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["hackathons", "{{hackathonId}}", "criteria"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Criteria",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/criteria",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["hackathons", "{{hackathonId}}", "criteria"]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Criteria",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/criteria",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["hackathons", "{{hackathonId}}", "criteria"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Evaluation",
+            "item": [
+                {
+                    "name": "Create/Update Evaluation",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"submissionId\": \"{{submissionId}}\",\n    \"scores\": [\n        {\n            \"key\": \"innovation\",\n            \"score\": 8,\n            \"comment\": \"Very creative approach to solving the problem\"\n        },\n        {\n            \"key\": \"technical\",\n            \"score\": 9,\n            \"comment\": \"Excellent code quality and architecture\"\n        },\n        {\n            \"key\": \"design\",\n            \"score\": 7,\n            \"comment\": \"Good UI but could use some polish\"\n        },\n        {\n            \"key\": \"impact\",\n            \"score\": 8,\n            \"comment\": \"Strong potential for real-world use\"\n        },\n        {\n            \"key\": \"presentation\",\n            \"score\": 9,\n            \"comment\": \"Clear and engaging demo\"\n        }\n    ],\n    \"status\": \"draft\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/evaluations",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["evaluations"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Evaluation by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/evaluations/{{evaluationId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["evaluations", "{{evaluationId}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get My Evaluation for Submission",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/evaluations/submission/{{submissionId}}/mine",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["evaluations", "submission", "{{submissionId}}", "mine"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Evaluations for Submission (Organizer)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/evaluations/submission/{{submissionId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["evaluations", "submission", "{{submissionId}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get My Evaluations for Hackathon (Judge Dashboard)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/evaluations/hackathon/{{hackathonId}}/mine",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["evaluations", "hackathon", "{{hackathonId}}", "mine"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Assigned Submissions (Judge)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/evaluations/hackathon/{{hackathonId}}/assigned",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["evaluations", "hackathon", "{{hackathonId}}", "assigned"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Leaderboard",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}",
+                                "description": "Optional - required if hackathon not closed"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/evaluations/hackathon/{{hackathonId}}/leaderboard",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["evaluations", "hackathon", "{{hackathonId}}", "leaderboard"]
+                        }
+                    }
+                },
+                {
+                    "name": "Submit Evaluation (Finalize)",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/evaluations/{{evaluationId}}/submit",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["evaluations", "{{evaluationId}}", "submit"]
+                        }
+                    }
+                },
+                {
+                    "name": "Lock Evaluation (Organizer)",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/evaluations/{{evaluationId}}/lock",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["evaluations", "{{evaluationId}}", "lock"]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Evaluation",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/evaluations/{{evaluationId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["evaluations", "{{evaluationId}}"]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

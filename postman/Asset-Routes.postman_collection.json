@@ -1,0 +1,341 @@
+{
+    "info": {
+        "name": "Asset Routes",
+        "description": "API routes for file upload and asset management",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000/api"
+        },
+        {
+            "key": "token",
+            "value": ""
+        },
+        {
+            "key": "assetId",
+            "value": ""
+        },
+        {
+            "key": "hackathonId",
+            "value": ""
+        },
+        {
+            "key": "submissionId",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "General Upload",
+            "item": [
+                {
+                    "name": "Upload Single File",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "file",
+                                    "type": "file",
+                                    "src": ""
+                                },
+                                {
+                                    "key": "purpose",
+                                    "value": "general",
+                                    "type": "text"
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/upload",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "upload"]
+                        }
+                    }
+                },
+                {
+                    "name": "Upload Multiple Files",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "files",
+                                    "type": "file",
+                                    "src": ""
+                                },
+                                {
+                                    "key": "purpose",
+                                    "value": "general",
+                                    "type": "text"
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/upload/multiple",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "upload", "multiple"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Specific Uploads",
+            "item": [
+                {
+                    "name": "Upload Hackathon Banner",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "banner",
+                                    "type": "file",
+                                    "src": ""
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/hackathons/{{hackathonId}}/banner",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "hackathons", "{{hackathonId}}", "banner"]
+                        }
+                    }
+                },
+                {
+                    "name": "Upload Submission Assets",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "files",
+                                    "type": "file",
+                                    "src": ""
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/submissions/{{submissionId}}/assets",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "submissions", "{{submissionId}}", "assets"]
+                        }
+                    }
+                },
+                {
+                    "name": "Upload User Avatar",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "avatar",
+                                    "type": "file",
+                                    "src": ""
+                                }
+                            ]
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/avatar",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "avatar"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Azure Direct Upload",
+            "item": [
+                {
+                    "name": "Get SAS Upload URL",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"filename\": \"my-image.png\",\n    \"contentType\": \"image/png\",\n    \"purpose\": \"submission-asset\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/presigned-url",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "presigned-url"]
+                        }
+                    }
+                },
+                {
+                    "name": "Confirm Direct Upload",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"blobName\": \"uploads/2026/01/abc123.png\",\n    \"filename\": \"my-image.png\",\n    \"mimeType\": \"image/png\",\n    \"sizeBytes\": 102400,\n    \"purpose\": \"submission-asset\",\n    \"entityType\": \"Submission\",\n    \"entityId\": \"{{submissionId}}\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/confirm-upload",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "confirm-upload"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Asset Management",
+            "item": [
+                {
+                    "name": "Get My Assets",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/my?page=1&limit=20",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "my"],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Assets by Entity",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/entity/Submission/{{submissionId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "entity", "Submission", "{{submissionId}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Asset by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/{{assetId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "{{assetId}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Download Asset",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/{{assetId}}/download",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "{{assetId}}", "download"]
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Asset",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/assets/{{assetId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["assets", "{{assetId}}"]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,247 @@
+{
+  "info": {
+    "name": "Hackathon Judge API - Submission Routes",
+    "_postman_id": "submission-routes-collection",
+    "description": "API collection for testing Submission routes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "hackathonId",
+      "value": ""
+    },
+    {
+      "key": "teamId",
+      "value": ""
+    },
+    {
+      "key": "submissionId",
+      "value": ""
+    },
+    {
+      "key": "assetId",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login as Participant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.token) {",
+                  "    pm.collectionVariables.set('token', jsonData.token);",
+                  "    console.log('Token saved');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submissions",
+      "item": [
+        {
+          "name": "Create/Update Submission",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.submission && jsonData.submission._id) {",
+                  "    pm.collectionVariables.set('submissionId', jsonData.submission._id);",
+                  "    console.log('Submission ID saved:', jsonData.submission._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"teamId\": \"{{teamId}}\",\n    \"title\": \"EcoTracker - Sustainability App\",\n    \"description\": \"An app that helps users track and reduce their carbon footprint through daily activities monitoring and personalized recommendations.\",\n    \"repoUrl\": \"https://github.com/team/ecotracker\",\n    \"demoUrl\": \"https://ecotracker-demo.vercel.app\",\n    \"isFinal\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/submissions",
+              "host": ["{{baseUrl}}"],
+              "path": ["submissions"]
+            },
+            "description": "Creates a new submission or updates existing one for the team"
+          }
+        },
+        {
+          "name": "Get Submission by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/submissions/{{submissionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["submissions", "{{submissionId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Submission by Team",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{teamId}}/submission",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams", "{{teamId}}", "submission"]
+            }
+          }
+        },
+        {
+          "name": "Mark Submission as Final",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/submissions/{{submissionId}}/final",
+              "host": ["{{baseUrl}}"],
+              "path": ["submissions", "{{submissionId}}", "final"]
+            },
+            "description": "Mark submission as final (ready for judging)"
+          }
+        },
+        {
+          "name": "Add Asset to Submission",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"assetId\": \"{{assetId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/submissions/{{submissionId}}/assets",
+              "host": ["{{baseUrl}}"],
+              "path": ["submissions", "{{submissionId}}", "assets"]
+            }
+          }
+        },
+        {
+          "name": "Remove Asset from Submission",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/submissions/{{submissionId}}/assets/{{assetId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["submissions", "{{submissionId}}", "assets", "{{assetId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Submission",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/submissions/{{submissionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["submissions", "{{submissionId}}"]
+            },
+            "description": "Team leader or admin only"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hackathon Submissions",
+      "item": [
+        {
+          "name": "List Hackathon Submissions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/submissions?page=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["hackathons", "{{hackathonId}}", "submissions"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "isFinal", "value": "true", "disabled": true }
+              ]
+            },
+            "description": "Organizer, admin, or judge only"
+          }
+        },
+        {
+          "name": "Get My Submission for Hackathon",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/my-submission",
+              "host": ["{{baseUrl}}"],
+              "path": ["hackathons", "{{hackathonId}}", "my-submission"]
+            },
+            "description": "Get current user's team submission for a hackathon"
+          }
+        }
+      ]
+    }
+  ]
+}

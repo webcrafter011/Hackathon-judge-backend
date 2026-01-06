@@ -1,0 +1,411 @@
+{
+  "info": {
+    "name": "Hackathon Judge API - Team Routes",
+    "_postman_id": "team-routes-collection",
+    "description": "API collection for testing Team routes",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "hackathonId",
+      "value": ""
+    },
+    {
+      "key": "teamId",
+      "value": ""
+    },
+    {
+      "key": "memberId",
+      "value": ""
+    },
+    {
+      "key": "requestId",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login as Participant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.token) {",
+                  "    pm.collectionVariables.set('token', jsonData.token);",
+                  "    console.log('Token saved');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Register New Participant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.token) {",
+                  "    pm.collectionVariables.set('token', jsonData.token);",
+                  "    console.log('Token saved');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Team Member\",\n    \"email\": \"member@example.com\",\n    \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teams",
+      "item": [
+        {
+          "name": "Create Team",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.team && jsonData.team._id) {",
+                  "    pm.collectionVariables.set('teamId', jsonData.team._id);",
+                  "    console.log('Team ID saved:', jsonData.team._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"hackathonId\": \"{{hackathonId}}\",\n    \"name\": \"Code Warriors\",\n    \"contactEmail\": \"team@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/teams",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams"]
+            },
+            "description": "Create a new team for a hackathon. User becomes team leader."
+          }
+        },
+        {
+          "name": "Get Team by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{teamId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams", "{{teamId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Team",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Code Warriors Elite\",\n    \"contactEmail\": \"elite@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{teamId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams", "{{teamId}}"]
+            },
+            "description": "Only team leader or admin can update"
+          }
+        },
+        {
+          "name": "Leave Team",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{teamId}}/leave",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams", "{{teamId}}", "leave"]
+            },
+            "description": "Leave a team. If leader, leadership transfers. If last member, team is deleted."
+          }
+        },
+        {
+          "name": "Remove Member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{teamId}}/members/{{memberId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams", "{{teamId}}", "members", "{{memberId}}"]
+            },
+            "description": "Leader or admin removes a member"
+          }
+        },
+        {
+          "name": "Transfer Leadership",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"newLeaderId\": \"{{memberId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{teamId}}/leader",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams", "{{teamId}}", "leader"]
+            },
+            "description": "Transfer leadership to another team member"
+          }
+        },
+        {
+          "name": "Delete Team",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{teamId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams", "{{teamId}}"]
+            },
+            "description": "Leader or admin deletes the team"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Join Requests",
+      "item": [
+        {
+          "name": "Request to Join Team",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.request && jsonData.request._id) {",
+                  "    pm.collectionVariables.set('requestId', jsonData.request._id);",
+                  "    console.log('Request ID saved:', jsonData.request._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"Hi! I'm a skilled developer with experience in React and Node.js. I'd love to join your team!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{teamId}}/request-join",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams", "{{teamId}}", "request-join"]
+            },
+            "description": "Send a request to join a team (as a participant not in a team)"
+          }
+        },
+        {
+          "name": "Get Team Join Requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{teamId}}/requests?status=pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams", "{{teamId}}", "requests"],
+              "query": [
+                { "key": "status", "value": "pending" }
+              ]
+            },
+            "description": "Get all join requests for a team (team leader only). Filter by status: pending, approved, rejected, cancelled, all"
+          }
+        },
+        {
+          "name": "Approve Join Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{teamId}}/requests/{{requestId}}/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams", "{{teamId}}", "requests", "{{requestId}}", "approve"]
+            },
+            "description": "Approve a join request (team leader only)"
+          }
+        },
+        {
+          "name": "Reject Join Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/teams/{{teamId}}/requests/{{requestId}}/reject",
+              "host": ["{{baseUrl}}"],
+              "path": ["teams", "{{teamId}}", "requests", "{{requestId}}", "reject"]
+            },
+            "description": "Reject a join request (team leader only)"
+          }
+        },
+        {
+          "name": "Cancel My Join Request",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/join-requests/{{requestId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["join-requests", "{{requestId}}"]
+            },
+            "description": "Cancel your own pending join request"
+          }
+        },
+        {
+          "name": "Get My Join Requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/me/join-requests?status=pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["me", "join-requests"],
+              "query": [
+                { "key": "status", "value": "pending", "disabled": true }
+              ]
+            },
+            "description": "Get all join requests sent by the current user"
+          }
+        }
+      ]
+    },
+    {
+      "name": "My Teams",
+      "item": [
+        {
+          "name": "Get My Teams",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/me/teams",
+              "host": ["{{baseUrl}}"],
+              "path": ["me", "teams"]
+            },
+            "description": "Get all teams the current user is a member of"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hackathon Teams",
+      "item": [
+        {
+          "name": "List Teams for Hackathon",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/teams?page=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["hackathons", "{{hackathonId}}", "teams"],
+              "query": [
+                { "key": "page", "value": "1" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

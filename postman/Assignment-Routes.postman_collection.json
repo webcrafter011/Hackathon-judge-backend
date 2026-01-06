@@ -1,0 +1,199 @@
+{
+    "info": {
+        "name": "Assignment Routes",
+        "description": "API routes for managing judge assignments to hackathon teams",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000/api"
+        },
+        {
+            "key": "token",
+            "value": ""
+        },
+        {
+            "key": "hackathonId",
+            "value": ""
+        },
+        {
+            "key": "judgeId",
+            "value": ""
+        },
+        {
+            "key": "teamId",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "Assign Single Judge",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"judgeId\": \"{{judgeId}}\",\n    \"teamIds\": [\"{{teamId}}\"],\n    \"role\": \"primary\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["hackathons", "{{hackathonId}}", "assignments"]
+                }
+            }
+        },
+        {
+            "name": "Bulk Assign Judges",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"assignments\": [\n        {\n            \"judgeId\": \"judge_id_1\",\n            \"teamIds\": [\"team_id_1\", \"team_id_2\"],\n            \"role\": \"primary\"\n        },\n        {\n            \"judgeId\": \"judge_id_2\",\n            \"teamIds\": [\"team_id_3\", \"team_id_4\"],\n            \"role\": \"primary\"\n        }\n    ]\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/bulk",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["hackathons", "{{hackathonId}}", "assignments", "bulk"]
+                }
+            }
+        },
+        {
+            "name": "Auto-Assign Judges",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"judgesPerTeam\": 2\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/auto",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["hackathons", "{{hackathonId}}", "assignments", "auto"]
+                }
+            }
+        },
+        {
+            "name": "Get All Assignments",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["hackathons", "{{hackathonId}}", "assignments"]
+                }
+            }
+        },
+        {
+            "name": "Get My Assignment (Judge)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/mine",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["hackathons", "{{hackathonId}}", "assignments", "mine"]
+                }
+            }
+        },
+        {
+            "name": "Get Workload Summary",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/workload",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["hackathons", "{{hackathonId}}", "assignments", "workload"]
+                }
+            }
+        },
+        {
+            "name": "Update Judge Teams",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"teamIds\": [\"{{teamId}}\"],\n    \"action\": \"add\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/{{judgeId}}/teams",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["hackathons", "{{hackathonId}}", "assignments", "{{judgeId}}", "teams"]
+                }
+            }
+        },
+        {
+            "name": "Remove Judge Assignment",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/{{judgeId}}",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["hackathons", "{{hackathonId}}", "assignments", "{{judgeId}}"]
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,289 @@
+{
+    "info": {
+        "name": "Audit Log Routes",
+        "description": "API routes for viewing and searching audit logs",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000/api"
+        },
+        {
+            "key": "token",
+            "value": ""
+        },
+        {
+            "key": "auditId",
+            "value": ""
+        },
+        {
+            "key": "userId",
+            "value": ""
+        },
+        {
+            "key": "hackathonId",
+            "value": ""
+        }
+    ],
+    "item": [
+        {
+            "name": "User Views",
+            "item": [
+                {
+                    "name": "Get My Audit Logs",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit/my?page=1&limit=50",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["audit", "my"],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "50"
+                                },
+                                {
+                                    "key": "category",
+                                    "value": "",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Admin Views",
+            "item": [
+                {
+                    "name": "Get All Audit Logs",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit?page=1&limit=50",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["audit"],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "50"
+                                },
+                                {
+                                    "key": "category",
+                                    "value": "auth",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "action",
+                                    "value": "user_login",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "failure",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "startDate",
+                                    "value": "2026-01-01",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "endDate",
+                                    "value": "2026-01-31",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Audit Statistics",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit/stats?days=7",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["audit", "stats"],
+                            "query": [
+                                {
+                                    "key": "days",
+                                    "value": "7"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Search Audit Logs",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit/search?q=login&page=1&limit=50",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["audit", "search"],
+                            "query": [
+                                {
+                                    "key": "q",
+                                    "value": "login"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "50"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Export Audit Logs (JSON)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit/export?format=json&limit=1000",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["audit", "export"],
+                            "query": [
+                                {
+                                    "key": "format",
+                                    "value": "json"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "1000"
+                                },
+                                {
+                                    "key": "category",
+                                    "value": "auth",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Export Audit Logs (CSV)",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit/export?format=csv&limit=1000",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["audit", "export"],
+                            "query": [
+                                {
+                                    "key": "format",
+                                    "value": "csv"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "1000"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Logs by Entity",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit/entity/Hackathon/{{hackathonId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["audit", "entity", "Hackathon", "{{hackathonId}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Logs by Actor",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit/actor/{{userId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["audit", "actor", "{{userId}}"]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Single Audit Log",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/audit/{{auditId}}",
+                            "host": ["{{baseUrl}}"],
+                            "path": ["audit", "{{auditId}}"]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

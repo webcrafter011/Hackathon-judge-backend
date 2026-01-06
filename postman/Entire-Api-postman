@@ -1,0 +1,3160 @@
+{
+	"info": {
+		"_postman_id": "5b3ad5ed-9023-4b5a-b788-584ed66a4ad8",
+		"name": "Hackathon-Judge",
+		"description": "A web platform to evaluate hackathon submissions made by teams. Declare winners.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40139494"
+	},
+	"item": [
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Authentication",
+					"item": [
+						{
+							"name": "Register",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/register",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Login",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/login",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Logout",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/logout",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"logout"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Password Reset",
+					"item": [
+						{
+							"name": "Forgot Password",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"john@example.com\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/forgot-password",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"forgot-password"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Reset Password",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"token\": \"{{resetToken}}\",\n    \"password\": \"newpassword123\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/reset-password",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"reset-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Profile",
+					"item": [
+						{
+							"name": "Get My Profile",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/me",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"me"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update My Profile",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"John Updated\",\n    \"profile\": {\n        \"bio\": \"Full-stack developer passionate about hackathons\",\n        \"organization\": \"Tech Corp\",\n        \"skills\": [\"JavaScript\", \"React\", \"Node.js\"],\n        \"socialLinks\": {\n            \"github\": \"https://github.com/johndoe\",\n            \"linkedin\": \"https://linkedin.com/in/johndoe\",\n            \"twitter\": \"https://twitter.com/johndoe\",\n            \"website\": \"https://johndoe.dev\"\n        }\n    }\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/me",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"me"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Change Password",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"currentPassword\": \"password123\",\n    \"newPassword\": \"newpassword456\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/me/password",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"me",
+										"password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Invitations",
+					"item": [
+						{
+							"name": "Invite User (Admin/Organizer)",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"newjudge@example.com\",\n    \"role\": \"judge\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/invite",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"invite"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Accept Invite",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"token\": \"{{inviteToken}}\",\n    \"name\": \"New Judge\",\n    \"password\": \"judgepassword123\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/accept-invite",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"accept-invite"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "User Management (Admin)",
+					"item": [
+						{
+							"name": "List All Users",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/users?page=1&limit=20",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"users"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "20"
+										},
+										{
+											"key": "role",
+											"value": "",
+											"disabled": true
+										},
+										{
+											"key": "search",
+											"value": "",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get User by ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/users/{{userId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"users",
+										"{{userId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update User Role",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"role\": \"judge\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/users/{{userId}}/role",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"users",
+										"{{userId}}",
+										"role"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Deactivate User",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/users/{{userId}}/deactivate",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"users",
+										"{{userId}}",
+										"deactivate"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Activate User",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/users/{{userId}}/activate",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"users",
+										"{{userId}}",
+										"activate"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete User",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/users/{{userId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"users",
+										"{{userId}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"description": "user related operations"
+		},
+		{
+			"name": "Hackathon",
+			"item": [
+				{
+					"name": "My Hackathons",
+					"item": [
+						{
+							"name": "My Organized Hackathons",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/me/hackathons",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"me",
+										"hackathons"
+									]
+								},
+								"description": "Get hackathons organized by current user (Admin/Organizer)"
+							},
+							"response": []
+						},
+						{
+							"name": "Hackathons I'm Judging",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/me/judging",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"me",
+										"judging"
+									]
+								},
+								"description": "Get hackathons where current user is assigned as judge"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Create Hackathon",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.hackathon && jsonData.hackathon._id) {",
+									"    pm.collectionVariables.set('hackathonId', jsonData.hackathon._id);",
+									"    console.log('Hackathon ID saved:', jsonData.hackathon._id);",
+									"}"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhMWM3YmU5YjY2NzRjOWY3NTI1M2IiLCJyb2xlIjoib3JnYW5pemVyIiwiaWF0IjoxNzY3NTEzODkyLCJleHAiOjE3NjgxMTg2OTJ9.sFoCga4ljmKPjFG1DcEOnL_zkWGJ5RCZXNs3XebYHEw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"TenAi GenAi Hackathon\",\n    \"description\": \"Build innovative solutions for sustainability\",\n    \"startAt\": \"2026-03-01T09:00:00Z\",\n    \"endAt\": \"2026-03-03T18:00:00Z\",\n    \"visibility\": \"public\",\n    \"rules\": \"1. Teams of 2-5 members\\n2. Original code only\\n3. Must use provided APIs\",\n    \"tags\": [\"sustainability\", \"ai\", \"web\"],\n    \"prizes\": [\n        { \"rank\": 1, \"title\": \"First Place\", \"description\": \"Grand Prize\", \"value\": \"$5000\" },\n        { \"rank\": 2, \"title\": \"Second Place\", \"description\": \"Runner Up\", \"value\": \"$2500\" },\n        { \"rank\": 3, \"title\": \"Third Place\", \"description\": \"Bronze\", \"value\": \"$1000\" }\n    ],\n    \"teamConstraints\": {\n        \"minSize\": 2,\n        \"maxSize\": 5,\n        \"allowSolo\": false\n    },\n    \"scoringConfig\": {\n        \"totalScoreMax\": 100,\n        \"allowPartialScores\": true\n    }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/hackathons",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Hackathons",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTU5MTQyYWYxNDQ2Yjg5YjE2ZTAwZTMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3Njc1MDg1NjAsImV4cCI6MTc2ODExMzM2MH0.-voN8i6StGgwfCZ6myxARk1CJntqhSSpHj7UgPTTfss",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/hackathons?page=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "status",
+									"value": "draft",
+									"disabled": true
+								},
+								{
+									"key": "visibility",
+									"value": "public",
+									"disabled": true
+								},
+								{
+									"key": "q",
+									"value": "spring",
+									"disabled": true
+								},
+								{
+									"key": "tag",
+									"value": "ai",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Hackathon by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Hackathon by Slug",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/spring-hackathon-2026",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"spring-hackathon-2026"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Hackathon",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTU5MjBmYzBlZjIwM2E0ODkxZTMwNTgiLCJyb2xlIjoicGFydGljaXBhbnQiLCJpYXQiOjE3Njc1MTYwNjksImV4cCI6MTc2ODEyMDg2OX0.i7QGzH8AIFC1T96_zXbRUTg-u2N0tp9rrUGxMockJtM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"description\": \"Updated: Build innovative solutions for climate change and sustainability\",\n    \"rules\": \"1. Teams of 2-5 members\\n2. Original code only\\n3. Must use provided APIs\\n4. Submit before deadline\",\n    \"registration\": {\n        \"open\": true,\n        \"maxTeams\": 50,\n        \"registrationDeadline\": \"2026-02-25T23:59:59Z\"\n    }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Status - Open",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTU5MTQyYWYxNDQ2Yjg5YjE2ZTAwZTMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3Njc1MDg1NjAsImV4cCI6MTc2ODExMzM2MH0.-voN8i6StGgwfCZ6myxARk1CJntqhSSpHj7UgPTTfss",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"open\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/status",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Status - Running",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"running\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/status",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Status - Closed",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhMWM3YmU5YjY2NzRjOWY3NTI1M2IiLCJyb2xlIjoib3JnYW5pemVyIiwiaWF0IjoxNzY3NTM3NDgzLCJleHAiOjE3NjgxNDIyODN9.k1Ja1JhzBr5g7TfEDtE24RSkDs48sK0t3YgQESOsWwk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"closed\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/status",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Assign Judges",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"judgeIds\": []\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/judges",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"judges"
+							]
+						},
+						"description": "Add judge user IDs to the judgeIds array"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Hackathon Teams",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTU5MjBmYzBlZjIwM2E0ODkxZTMwNTgiLCJyb2xlIjoicGFydGljaXBhbnQiLCJpYXQiOjE3Njc1MTY0OTYsImV4cCI6MTc2ODEyMTI5Nn0.QSUR9TUb42nJZfp9Ih7hoeK-OYTrJgvksoc2nLGTzvA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/teams?page=1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"teams"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Hackathon (Archive)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}"
+							]
+						},
+						"description": "Admin only - Archives the hackathon"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Team",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "Login as Participant",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"if (jsonData.token) {",
+											"    pm.collectionVariables.set('token', jsonData.token);",
+											"    console.log('Token saved');",
+											"}"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/auth/login",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"auth",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Register New Participant",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"if (jsonData.token) {",
+											"    pm.collectionVariables.set('token', jsonData.token);",
+											"    console.log('Token saved');",
+											"}"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Team Member\",\n    \"email\": \"member@example.com\",\n    \"password\": \"password123\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/auth/register",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"auth",
+										"register"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Teams",
+					"item": [
+						{
+							"name": "Create Team",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"if (jsonData.team && jsonData.team._id) {",
+											"    pm.collectionVariables.set('teamId', jsonData.team._id);",
+											"    console.log('Team ID saved:', jsonData.team._id);",
+											"}"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"hackathonId\": \"{{hackathonId}}\",\n    \"name\": \"Code Warriors\",\n    \"contactEmail\": \"team@example.com\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/teams",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams"
+									]
+								},
+								"description": "Create a new team for a hackathon. User becomes team leader."
+							},
+							"response": []
+						},
+						{
+							"name": "Get Team by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/teams/{{teamId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams",
+										"{{teamId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Team",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"Code Warriors Elite\",\n    \"contactEmail\": \"elite@example.com\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/teams/{{teamId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams",
+										"{{teamId}}"
+									]
+								},
+								"description": "Only team leader or admin can update"
+							},
+							"response": []
+						},
+						{
+							"name": "Leave Team",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/teams/{{teamId}}/leave",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams",
+										"{{teamId}}",
+										"leave"
+									]
+								},
+								"description": "Leave a team. If leader, leadership transfers. If last member, team is deleted."
+							},
+							"response": []
+						},
+						{
+							"name": "Remove Member",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/teams/{{teamId}}/members/{{memberId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams",
+										"{{teamId}}",
+										"members",
+										"{{memberId}}"
+									]
+								},
+								"description": "Leader or admin removes a member"
+							},
+							"response": []
+						},
+						{
+							"name": "Transfer Leadership",
+							"request": {
+								"method": "PATCH",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"newLeaderId\": \"{{memberId}}\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/teams/{{teamId}}/leader",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams",
+										"{{teamId}}",
+										"leader"
+									]
+								},
+								"description": "Transfer leadership to another team member"
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Team",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/teams/{{teamId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams",
+										"{{teamId}}"
+									]
+								},
+								"description": "Leader or admin deletes the team"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Join Requests",
+					"item": [
+						{
+							"name": "Request to Join Team",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"if (jsonData.request && jsonData.request._id) {",
+											"    pm.collectionVariables.set('requestId', jsonData.request._id);",
+											"    console.log('Request ID saved:', jsonData.request._id);",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhMWMzNGU5YjY2NzRjOWY3NTI1MzgiLCJyb2xlIjoicGFydGljaXBhbnQiLCJpYXQiOjE3Njc1MjQ1OTAsImV4cCI6MTc2ODEyOTM5MH0._rbeilqxIWrCxBUxWChEK0ajEFnEM8YC3bPhKfHOa1c",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"message\": \"Hi! I'm a skilled developer with experience in React and Node.js. I'd love to join your team!\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/teams/{{teamId}}/request-join",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams",
+										"{{teamId}}",
+										"request-join"
+									]
+								},
+								"description": "Send a request to join a team (as a participant not in a team)"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Team Join Requests",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhMWMxZWU5YjY2NzRjOWY3NTI1MzUiLCJyb2xlIjoicGFydGljaXBhbnQiLCJpYXQiOjE3Njc1MjQ3MjUsImV4cCI6MTc2ODEyOTUyNX0.y1kt-TS5PGhmgGyLOYXMnfu0OoPIZMUNtFyYUV4iflw",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/teams/{{teamId}}/requests?status=pending",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams",
+										"{{teamId}}",
+										"requests"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "pending"
+										}
+									]
+								},
+								"description": "Get all join requests for a team (team leader only). Filter by status: pending, approved, rejected, cancelled, all"
+							},
+							"response": []
+						},
+						{
+							"name": "Approve Join Request",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhMWMxZWU5YjY2NzRjOWY3NTI1MzUiLCJyb2xlIjoicGFydGljaXBhbnQiLCJpYXQiOjE3Njc1MjQ3MjUsImV4cCI6MTc2ODEyOTUyNX0.y1kt-TS5PGhmgGyLOYXMnfu0OoPIZMUNtFyYUV4iflw",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/teams/{{teamId}}/requests/{{requestId}}/approve",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams",
+										"{{teamId}}",
+										"requests",
+										"{{requestId}}",
+										"approve"
+									]
+								},
+								"description": "Approve a join request (team leader only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Reject Join Request",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/teams/{{teamId}}/requests/{{requestId}}/reject",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams",
+										"{{teamId}}",
+										"requests",
+										"{{requestId}}",
+										"reject"
+									]
+								},
+								"description": "Reject a join request (team leader only)"
+							},
+							"response": []
+						},
+						{
+							"name": "Cancel My Join Request",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/join-requests/{{requestId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"join-requests",
+										"{{requestId}}"
+									]
+								},
+								"description": "Cancel your own pending join request"
+							},
+							"response": []
+						},
+						{
+							"name": "Get My Join Requests",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhMWMzNGU5YjY2NzRjOWY3NTI1MzgiLCJyb2xlIjoicGFydGljaXBhbnQiLCJpYXQiOjE3Njc1MjQ4MjEsImV4cCI6MTc2ODEyOTYyMX0.iXP0EexvyKM2sTrKF-bkQHj2FgcOSjRJpOW6QIZcF00",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/me/join-requests",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"me",
+										"join-requests"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "pending",
+											"disabled": true
+										}
+									]
+								},
+								"description": "Get all join requests sent by the current user"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "My Teams",
+					"item": [
+						{
+							"name": "Get My Teams",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/me/teams",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"me",
+										"teams"
+									]
+								},
+								"description": "Get all teams the current user is a member of"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Hackathon Teams",
+					"item": [
+						{
+							"name": "List Teams for Hackathon",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/teams?page=1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"hackathons",
+										"{{hackathonId}}",
+										"teams"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Judge Assignment Routes",
+			"item": [
+				{
+					"name": "Assign Single Judge",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTU5MTQyYWYxNDQ2Yjg5YjE2ZTAwZTMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3Njc1Mzc1MzUsImV4cCI6MTc2ODE0MjMzNX0.iPMhesEi6AGL0FpMFryruDiyV4fUh8LrdisKLDNGobc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"judgeId\": \"{{judgeId}}\",\n    \"role\": \"primary\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Bulk Assign Judges",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"assignments\": [\n        {\n            \"judgeId\": \"judge_id_1\",\n            \"teamIds\": [\"team_id_1\", \"team_id_2\"],\n            \"role\": \"primary\"\n        },\n        {\n            \"judgeId\": \"judge_id_2\",\n            \"teamIds\": [\"team_id_3\", \"team_id_4\"],\n            \"role\": \"primary\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/bulk",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"assignments",
+								"bulk"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Auto-Assign Judges",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"judgesPerTeam\": 2\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/auto",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"assignments",
+								"auto"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Assignments",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhN2QxNzY0ZTk1ZGNhZDVmMTZlODAiLCJyb2xlIjoianVkZ2UiLCJpYXQiOjE3Njc1MzgwNjksImV4cCI6MTc2ODE0Mjg2OX0.WYqkwXuleSiFU5He2MGSNgYiyl6gHAIfD7_tuZ5pDb8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"assignments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Assignment (Judge)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhN2QxNzY0ZTk1ZGNhZDVmMTZlODAiLCJyb2xlIjoianVkZ2UiLCJpYXQiOjE3Njc1MzgwNjksImV4cCI6MTc2ODE0Mjg2OX0.WYqkwXuleSiFU5He2MGSNgYiyl6gHAIfD7_tuZ5pDb8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/mine",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"assignments",
+								"mine"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Workload Summary",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/workload",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"assignments",
+								"workload"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Judge Teams",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"teamIds\": [\"{{teamId}}\"],\n    \"action\": \"add\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/{{judgeId}}/teams",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"assignments",
+								"{{judgeId}}",
+								"teams"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove Judge Assignment",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/assignments/{{judgeId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"assignments",
+								"{{judgeId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Submissions",
+			"item": [
+				{
+					"name": "Auth",
+					"item": [
+						{
+							"name": "Login as Participant",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"if (jsonData.token) {",
+											"    pm.collectionVariables.set('token', jsonData.token);",
+											"    console.log('Token saved');",
+											"}"
+										],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"test@example.com\",\n    \"password\": \"password123\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/auth/login",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"auth",
+										"login"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Submissions",
+					"item": [
+						{
+							"name": "Create/Update Submission",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"var jsonData = pm.response.json();",
+											"if (jsonData.submission && jsonData.submission._id) {",
+											"    pm.collectionVariables.set('submissionId', jsonData.submission._id);",
+											"    console.log('Submission ID saved:', jsonData.submission._id);",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhMWMzNGU5YjY2NzRjOWY3NTI1MzgiLCJyb2xlIjoicGFydGljaXBhbnQiLCJpYXQiOjE3Njc1MjQ4MjEsImV4cCI6MTc2ODEyOTYyMX0.iXP0EexvyKM2sTrKF-bkQHj2FgcOSjRJpOW6QIZcF00",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"teamId\": \"{{teamId}}\",\n    \"title\": \"EcoTracker - Sustainability App\",\n    \"description\": \"An app that helps users track and reduce their carbon footprint through daily activities monitoring and personalized recommendations.\",\n    \"repoUrl\": \"https://github.com/team/ecotracker\",\n    \"demoUrl\": \"https://ecotracker-demo.vercel.app\",\n    \"isFinal\": true\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/submissions",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"submissions"
+									]
+								},
+								"description": "Creates a new submission or updates existing one for the team"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Submission by ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/submissions/{{submissionId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"submissions",
+										"{{submissionId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Submission by Team",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTU5MTQyYWYxNDQ2Yjg5YjE2ZTAwZTMiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3Njc1Mzc1MzUsImV4cCI6MTc2ODE0MjMzNX0.iPMhesEi6AGL0FpMFryruDiyV4fUh8LrdisKLDNGobc",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/teams/{{teamId}}/submission",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"teams",
+										"{{teamId}}",
+										"submission"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Mark Submission as Final",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/submissions/{{submissionId}}/final",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"submissions",
+										"{{submissionId}}",
+										"final"
+									]
+								},
+								"description": "Mark submission as final (ready for judging)"
+							},
+							"response": []
+						},
+						{
+							"name": "Add Asset to Submission",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"assetId\": \"{{assetId}}\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/submissions/{{submissionId}}/assets",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"submissions",
+										"{{submissionId}}",
+										"assets"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Remove Asset from Submission",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/submissions/{{submissionId}}/assets/{{assetId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"submissions",
+										"{{submissionId}}",
+										"assets",
+										"{{assetId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Submission",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/submissions/{{submissionId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"submissions",
+										"{{submissionId}}"
+									]
+								},
+								"description": "Team leader or admin only"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Hackathon Submissions",
+					"item": [
+						{
+							"name": "List Hackathon Submissions",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhMWM3YmU5YjY2NzRjOWY3NTI1M2IiLCJyb2xlIjoib3JnYW5pemVyIiwiaWF0IjoxNzY3NTM3MjI0LCJleHAiOjE3NjgxNDIwMjR9.d7Zz4Dz2rDwj5pNRkdPZA2O_dFv8K332H179jVuTVvU",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/submissions?page=1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"hackathons",
+										"{{hackathonId}}",
+										"submissions"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "isFinal",
+											"value": "true",
+											"disabled": true
+										}
+									]
+								},
+								"description": "Organizer, admin, or judge only"
+							},
+							"response": []
+						},
+						{
+							"name": "Get My Submission for Hackathon",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/my-submission",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"hackathons",
+										"{{hackathonId}}",
+										"my-submission"
+									]
+								},
+								"description": "Get current user's team submission for a hackathon"
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Criteria",
+			"item": [
+				{
+					"name": "Create/Update Criteria",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhMWM3YmU5YjY2NzRjOWY3NTI1M2IiLCJyb2xlIjoib3JnYW5pemVyIiwiaWF0IjoxNzY3NTM3MjI0LCJleHAiOjE3NjgxNDIwMjR9.d7Zz4Dz2rDwj5pNRkdPZA2O_dFv8K332H179jVuTVvU",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"items\": [\n        {\n            \"key\": \"innovation\",\n            \"label\": \"Innovation & Creativity\",\n            \"maxScore\": 10,\n            \"weight\": 2,\n            \"description\": \"How creative and innovative is the solution?\"\n        },\n        {\n            \"key\": \"technical\",\n            \"label\": \"Technical Implementation\",\n            \"maxScore\": 10,\n            \"weight\": 2,\n            \"description\": \"Quality of code, architecture, and technical execution\"\n        },\n        {\n            \"key\": \"design\",\n            \"label\": \"UI/UX Design\",\n            \"maxScore\": 10,\n            \"weight\": 1.5,\n            \"description\": \"Visual design and user experience\"\n        },\n        {\n            \"key\": \"impact\",\n            \"label\": \"Business Impact\",\n            \"maxScore\": 10,\n            \"weight\": 1.5,\n            \"description\": \"Potential real-world impact and viability\"\n        },\n        {\n            \"key\": \"presentation\",\n            \"label\": \"Presentation\",\n            \"maxScore\": 10,\n            \"weight\": 1,\n            \"description\": \"Quality of demo and pitch\"\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/criteria",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"criteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Criteria",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/criteria",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"criteria"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Criteria",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/hackathons/{{hackathonId}}/criteria",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"hackathons",
+								"{{hackathonId}}",
+								"criteria"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Evaluation",
+			"item": [
+				{
+					"name": "Create/Update Evaluation",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhN2QxNzY0ZTk1ZGNhZDVmMTZlODAiLCJyb2xlIjoianVkZ2UiLCJpYXQiOjE3Njc1MzgwNjksImV4cCI6MTc2ODE0Mjg2OX0.WYqkwXuleSiFU5He2MGSNgYiyl6gHAIfD7_tuZ5pDb8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"submissionId\": \"{{submissionId}}\",\n    \"scores\": [\n        {\n            \"key\": \"innovation\",\n            \"score\": 8,\n            \"comment\": \"Very creative approach to solving the problem\"\n        },\n        {\n            \"key\": \"technical\",\n            \"score\": 9,\n            \"comment\": \"Excellent code quality and architecture\"\n        },\n        {\n            \"key\": \"design\",\n            \"score\": 7,\n            \"comment\": \"Good UI but could use some polish\"\n        },\n        {\n            \"key\": \"impact\",\n            \"score\": 8,\n            \"comment\": \"Strong potential for real-world use\"\n        },\n        {\n            \"key\": \"presentation\",\n            \"score\": 9,\n            \"comment\": \"Clear and engaging demo\"\n        }\n    ],\n    \"status\": \"submitted\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/evaluations",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"evaluations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Evaluation by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/evaluations/{{evaluationId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"evaluations",
+								"{{evaluationId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Evaluation for Submission (Judge's)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhN2QxNzY0ZTk1ZGNhZDVmMTZlODAiLCJyb2xlIjoianVkZ2UiLCJpYXQiOjE3Njc1MzgwNjksImV4cCI6MTc2ODE0Mjg2OX0.WYqkwXuleSiFU5He2MGSNgYiyl6gHAIfD7_tuZ5pDb8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/evaluations/submission/{{submissionId}}/mine",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"evaluations",
+								"submission",
+								"{{submissionId}}",
+								"mine"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Evaluations for Submission (Organizer)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/evaluations/submission/{{submissionId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"evaluations",
+								"submission",
+								"{{submissionId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Evaluations for Hackathon (Judge Dashboard)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhN2QxNzY0ZTk1ZGNhZDVmMTZlODAiLCJyb2xlIjoianVkZ2UiLCJpYXQiOjE3Njc1MzgwNjksImV4cCI6MTc2ODE0Mjg2OX0.WYqkwXuleSiFU5He2MGSNgYiyl6gHAIfD7_tuZ5pDb8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/evaluations/hackathon/{{hackathonId}}/mine",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"evaluations",
+								"hackathon",
+								"{{hackathonId}}",
+								"mine"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Assigned Submissions (Judge)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhN2QxNzY0ZTk1ZGNhZDVmMTZlODAiLCJyb2xlIjoianVkZ2UiLCJpYXQiOjE3Njc1MzgwNjksImV4cCI6MTc2ODE0Mjg2OX0.WYqkwXuleSiFU5He2MGSNgYiyl6gHAIfD7_tuZ5pDb8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/evaluations/hackathon/{{hackathonId}}/assigned",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"evaluations",
+								"hackathon",
+								"{{hackathonId}}",
+								"assigned"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Leaderboard",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"description": "Optional - required if hackathon not closed"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/evaluations/hackathon/{{hackathonId}}/leaderboard",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"evaluations",
+								"hackathon",
+								"{{hackathonId}}",
+								"leaderboard"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Evaluation (Finalize)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhN2QxNzY0ZTk1ZGNhZDVmMTZlODAiLCJyb2xlIjoianVkZ2UiLCJpYXQiOjE3Njc1MzgwNjksImV4cCI6MTc2ODE0Mjg2OX0.WYqkwXuleSiFU5He2MGSNgYiyl6gHAIfD7_tuZ5pDb8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/evaluations/{{evaluationId}}/submit",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"evaluations",
+								"{{evaluationId}}",
+								"submit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Lock Evaluation (Organizer)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OTVhMWM3YmU5YjY2NzRjOWY3NTI1M2IiLCJyb2xlIjoib3JnYW5pemVyIiwiaWF0IjoxNzY3NTM3NDgzLCJleHAiOjE3NjgxNDIyODN9.k1Ja1JhzBr5g7TfEDtE24RSkDs48sK0t3YgQESOsWwk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/evaluations/{{evaluationId}}/lock",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"evaluations",
+								"{{evaluationId}}",
+								"lock"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Evaluation",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/evaluations/{{evaluationId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"evaluations",
+								"{{evaluationId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Asset Operations",
+			"item": [
+				{
+					"name": "General Upload",
+					"item": [
+						{
+							"name": "Upload Single File",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/C:/Users/Manuj/OneDrive/Downloads/Judge Evaluation User Flow.pdf"
+										},
+										{
+											"key": "purpose",
+											"value": "general",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/assets/upload",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"upload"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upload Multiple Files",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "files",
+											"value": "",
+											"type": "file"
+										},
+										{
+											"key": "purpose",
+											"value": "general",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/assets/upload/multiple",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"upload",
+										"multiple"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Specific Uploads",
+					"item": [
+						{
+							"name": "Upload Hackathon Banner",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "banner",
+											"value": "",
+											"type": "file"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/assets/hackathons/{{hackathonId}}/banner",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"hackathons",
+										"{{hackathonId}}",
+										"banner"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upload Submission Assets",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "files",
+											"value": "",
+											"type": "file"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/assets/submissions/{{submissionId}}/assets",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"submissions",
+										"{{submissionId}}",
+										"assets"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Upload User Avatar",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "avatar",
+											"value": "",
+											"type": "file"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/assets/avatar",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"avatar"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "S3 Direct Upload",
+					"item": [
+						{
+							"name": "Get Presigned Upload URL",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"filename\": \"my-image.png\",\n    \"contentType\": \"image/png\",\n    \"purpose\": \"submission-asset\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/assets/presigned-url",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"presigned-url"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Confirm Direct Upload",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"key\": \"uploads/2026/01/abc123.png\",\n    \"filename\": \"my-image.png\",\n    \"mimeType\": \"image/png\",\n    \"sizeBytes\": 102400,\n    \"purpose\": \"submission-asset\",\n    \"entityType\": \"Submission\",\n    \"entityId\": \"{{submissionId}}\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/assets/confirm-upload",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"confirm-upload"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Asset Management",
+					"item": [
+						{
+							"name": "Get My Assets",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/assets/my?page=1&limit=20",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"my"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "20"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Assets by Entity",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/assets/entity/Submission/{{submissionId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"entity",
+										"Submission",
+										"{{submissionId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Asset by ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/assets/{{assetId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"{{assetId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Download Asset",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/assets/{{assetId}}/download",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"{{assetId}}",
+										"download"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Asset",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/assets/{{assetId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"assets",
+										"{{assetId}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Audit Log",
+			"item": [
+				{
+					"name": "User Views",
+					"item": [
+						{
+							"name": "Get My Audit Logs",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/audit/my?page=1&limit=50",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"audit",
+										"my"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "50"
+										},
+										{
+											"key": "category",
+											"value": "",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Admin Views",
+					"item": [
+						{
+							"name": "Get All Audit Logs",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/audit?page=1&limit=50",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"audit"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "50"
+										},
+										{
+											"key": "category",
+											"value": "auth",
+											"disabled": true
+										},
+										{
+											"key": "action",
+											"value": "user_login",
+											"disabled": true
+										},
+										{
+											"key": "status",
+											"value": "failure",
+											"disabled": true
+										},
+										{
+											"key": "startDate",
+											"value": "2026-01-01",
+											"disabled": true
+										},
+										{
+											"key": "endDate",
+											"value": "2026-01-31",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Audit Statistics",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/audit/stats?days=7",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"audit",
+										"stats"
+									],
+									"query": [
+										{
+											"key": "days",
+											"value": "7"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Search Audit Logs",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/audit/search?q=login&page=1&limit=50",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"audit",
+										"search"
+									],
+									"query": [
+										{
+											"key": "q",
+											"value": "login"
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "50"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Export Audit Logs (JSON)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/audit/export?format=json&limit=1000",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"audit",
+										"export"
+									],
+									"query": [
+										{
+											"key": "format",
+											"value": "json"
+										},
+										{
+											"key": "limit",
+											"value": "1000"
+										},
+										{
+											"key": "category",
+											"value": "auth",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Export Audit Logs (CSV)",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/audit/export?format=csv&limit=1000",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"audit",
+										"export"
+									],
+									"query": [
+										{
+											"key": "format",
+											"value": "csv"
+										},
+										{
+											"key": "limit",
+											"value": "1000"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Logs by Entity",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/audit/entity/Hackathon/{{hackathonId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"audit",
+										"entity",
+										"Hackathon",
+										"{{hackathonId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Logs by Actor",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/audit/actor/{{userId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"audit",
+										"actor",
+										"{{userId}}"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Get Single Audit Log",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/audit/{{auditId}}",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"audit",
+										"{{auditId}}"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "hackathonId",
+			"value": ""
+		},
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "teamId",
+			"value": ""
+		},
+		{
+			"key": "requestId",
+			"value": ""
+		},
+		{
+			"key": "submissionId",
+			"value": ""
+		}
+	]
+}
